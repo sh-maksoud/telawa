@@ -1,0 +1,94 @@
+
+.surah-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+    gap: 25px; /* زيادة المسافة بين البطاقات */
+    justify-items: center;
+    padding: 30px;
+  }
+  
+  /* تحسين التناسق في الشاشات الأصغر */
+  @media (max-width: 992px) {
+    .surah-grid {
+      grid-template-columns: repeat(2, 1fr); /* صفين فقط في الشاشات المتوسطة */
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .surah-grid {
+      grid-template-columns: repeat(1, 1fr); /* عمود واحد في الشاشات الصغيرة */
+    }
+  }
+  
+  .surah-card {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    width: 100%;
+    max-width: 350px; /* زيادة عرض البطاقة */
+    border: 1px solid #ddd;
+  }
+  
+  .surah-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .surah-number {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 10px;
+    margin-left: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .surah-info {
+    text-align: right;
+    flex: 1;
+  }
+  
+  .surah-name {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+    color: #007bff;
+  }
+  
+  
+  .surah-details {
+    font-size: 18px;
+    color: #444;
+    margin-top: 5px;
+  }
+  .back-button {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+  }
+  
+  .back-button:hover {
+    background: #0056b3;
+  }
+  

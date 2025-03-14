@@ -1,0 +1,221 @@
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at center, #0A214A 10%, #0E2A5A 60%, #081A38 100%);
+  margin: 0;
+  padding: 0;
+  direction: rtl;
+  color: white;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.3;
+  z-index: -1;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  100% { opacity: 0.4; }
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #1E3D79;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+header .name {
+  color: gold;
+}
+
+/* main {
+  flex-grow: 1;
+  padding: 20px;
+} */
+
+/* button {
+  padding: 10px 16px;
+  color: white;
+  background-color: #2196f3;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s;
+} */
+
+/* button:hover {
+  background-color: #218838;
+} */
+
+/* button:active {
+  transform: scale(0.98);
+} */
+
+/* .azkar-container {
+  text-align: center;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  margin: 20px auto;
+  color: #0A214A;
+} */
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #1E3D79;
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .azkar-container {
+    padding: 15px;
+    max-width: 90%;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* Date-time container styles */
+.date-time-container {
+  background: linear-gradient(135deg, #1E3D79, #4A90E2);
+  padding: 15px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fff;
+  width: fit-content;
+  margin: 20px auto;
+  animation: float 3s infinite alternate;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(6px); }
+}
+
+.date-time-container:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-4px);
+}
+
+.date-time-container:active {
+  transform: translateY(2px);
+}
+
+.date-time-container svg {
+  transition: transform 0.3s ease;
+}
+
+.date-time-container:hover svg {
+  transform: scale(1.1);
+}
+
+.date-time-container:active svg {
+  transform: scale(0.9);
+}
+
+/* Date and time box styles */
+.date-box, .time-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f4f4f9;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.date-box {
+  background-color: #e3f2fd;
+  border-left: 5px solid #2196f3;
+}
+
+.time-box {
+  background-color: #fff3e0;
+  border-left: 5px solid #ff9800;
+}
+
+.date-box svg, .time-box svg {
+  color: #2196f3;
+  font-size: 1.5rem;
+  margin-right: 10px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.9));
+  }
+}
+
+/* Hover effects for date and time boxes */
+.date-box:hover, .time-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design: Adjustments for small screens */
+@media (max-width: 768px) {
+  .date-box, .time-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .date-box svg, .time-box svg {
+    margin-bottom: 8px;
+  }
+}
