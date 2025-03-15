@@ -33,18 +33,6 @@ body::before {
   min-height: 100vh;
 }
 
-header {
-  background-color: #1E3D79;
-  color: white;
-  padding: 15px;
-  text-align: center;
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-header .name {
-  color: gold;
-}
 
 /* main {
   flex-grow: 1;
@@ -219,3 +207,25 @@ li {
     margin-bottom: 8px;
   }
 }
+
+
+
+.btn-custom {   
+  background: linear-gradient(135deg, #0f2658, #0b3b75);   
+  color: white;   
+  padding: 15px 22px;   
+  border-radius: 10px;   
+  text-decoration: none;   
+  font-size: 1.2rem;   
+  display: flex;   
+  align-items: center;   
+  gap: 10px;   
+  transition: all 0.3s ease-in-out;   
+  box-shadow: 0px 4px 10px rgba(0, 255, 255, 0.3); 
+}  
+
+.btn-custom:hover {   
+  background: linear-gradient(135deg, #00AA00, #008800);   
+  transform: scale(1.1);   
+  box-shadow: 0px 6px 14px rgba(0, 255, 255, 0.5); 
+}  
