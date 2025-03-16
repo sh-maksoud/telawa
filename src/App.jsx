@@ -20,7 +20,7 @@ import IslamicLectures from "./pages/IslamicLectures/IslamicLectures";
 import Supplications from "./pages/Supplications/Supplications";
 import IslamicNasheeds from "./pages/IslamicNasheeds/IslamicNasheeds";
 import Ruqya from "./pages/Ruqya/Ruqya";
-
+import BookingPage from "./components/BookingPage/BookingPage";
 import SelfAssessment from "./components/SelfAssessment/SelfAssessment";
 import Footer from "./components/Footer";
 import moment from "moment-hijri"; 
@@ -87,6 +87,7 @@ function App() {
           <Route path="/supplications" element={<Supplications />} />
           <Route path="/islamic-nasheeds" element={<IslamicNasheeds />} />
           <Route path="/ruqya" element={<Ruqya />} />
+          <Route path="/booking" element={<BookingPage />} />
         </Routes>
         
         <Footer />

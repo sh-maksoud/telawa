@@ -54,6 +54,7 @@ const Home = () => {
         <Link to="/supplications" className="btn-custom">🤲 أدعية من القرآن الكريم</Link>
         <Link to="/islamic-nasheeds" className="btn-custom">🎵 أناشيد إسلامية</Link>
         <Link to="/ruqya" className="btn-custom">🛡️ الرقية الشرعية</Link>
+        <Link to="/booking" className="btn-custom">📌 حجز جلسة</Link>
       </div>
     </div>
   );

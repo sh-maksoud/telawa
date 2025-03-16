@@ -24,6 +24,7 @@ const Navbar = () => {
     { path: "/supplications", label: "🤲 أدعية من القرآن الكريم" },
     { path: "/islamic-nasheeds", label: "🎵 أناشيد إسلامية" },
     { path: "/ruqya", label: "🛡️ الرقية الشرعية" },
+    { path: "/booking", label: "📌 حجز جلسة" },
   ];
 
   return (

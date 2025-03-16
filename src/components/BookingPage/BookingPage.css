@@ -1,0 +1,76 @@
+.booking-container {
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+  }
+  
+  .teachers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .teacher-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+  
+  .teacher-card button {
+    background: #008080;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .teacher-card button:hover {
+    background: #006666;
+  }
+  
+  .booking-form {
+    margin-top: 20px;
+    background: #eef;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  
+  .booking-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .booking-form button {
+    background: #0066cc;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+  
+  .booking-form button:hover {
+    background: #0055aa;
+  }
+  
+
+  .zoom-link {
+    margin-top: 15px;
+    padding: 10px;
+    background: #e3f2fd;
+    border-radius: 5px;
+  }
+  
+  .zoom-link a {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  .zoom-link a:hover {
+    text-decoration: underline;
+  }
+  
