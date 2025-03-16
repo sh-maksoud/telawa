@@ -12,7 +12,7 @@
 /* تأثير النجوم (نقاط مضيئة) */
 .home-container::before {
   content: "";
-  position: absolute;
+  /* position: absolute; */
   top: 0;
   left: 0;
   width: 100%;
@@ -130,4 +130,49 @@
   border-top: 1px solid #ddd;
   background: #ffffff;
   border-radius: 8px;
+}
+
+
+
+
+.daily-card {
+  background: linear-gradient(135deg, #1E3D79, #4A69BB);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px auto;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.daily-card:hover {
+  cursor: pointer;
+  background: linear-gradient(135deg, #4A69BB, #1E3D79);
+  transform: scale(1.05);
+}
+
+.daily-card h2 {
+  font-size: 22px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.daily-card p {
+  font-size: 18px;
+  color: #f5f5f5;
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .daily-card {
+    max-width: 90%;
+    padding: 15px;
+  }
+  .daily-card h2 {
+    font-size: 20px;
+  }
+  .daily-card p {
+    font-size: 16px;
+  }
 }

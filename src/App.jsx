@@ -2,6 +2,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { FaRegClock, FaCalendarAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { ToastContainer } from "react-toastify";
 import Header from "./components/Header/Header";
 import Navbar from "./components/Navbar/Navbar"; 
 import Azkar from "./components/Azkar/Azkar";
@@ -24,6 +25,7 @@ import BookingPage from "./components/BookingPage/BookingPage";
 import SelfAssessment from "./components/SelfAssessment/SelfAssessment";
 import Footer from "./components/Footer";
 import moment from "moment-hijri"; 
+import ReligiousQuestions from "./pages/ReligiousQuestions/ReligiousQuestions";
 import "./App.css";
 import { useState, useEffect } from "react";
 
@@ -70,6 +72,8 @@ function App() {
 
 
         <Navbar />
+
+        <ToastContainer />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/azkar" element={<Azkar />} />
@@ -79,7 +83,7 @@ function App() {
           <Route path="/quran/:surahId" element={<SurahPage />} />
           <Route path="/sebha" element={<Sebha />} />
           <Route path="/self-assessment" element={<SelfAssessment />} />
-        <Route path="/hijri-calendar" element={<HijriCalendar />} />
+          <Route path="/hijri-calendar" element={<HijriCalendar />} />
           <Route path="/qibla-direction" element={<QiblaDirection />} />
           <Route path="/prophets-stories" element={<ProphetsStories />} />
           <Route path="/nearby-mosques" element={<NearbyMosques />} />
@@ -88,6 +92,7 @@ function App() {
           <Route path="/islamic-nasheeds" element={<IslamicNasheeds />} />
           <Route path="/ruqya" element={<Ruqya />} />
           <Route path="/booking" element={<BookingPage />} />
+          <Route path="/religious-questions" element={<ReligiousQuestions />} />
         </Routes>
         
         <Footer />
