@@ -1,0 +1,31 @@
+.ruqya-container {
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .ruqya-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .ruqya-item {
+    margin: 10px 0;
+  }
+  
+  .ruqya-item button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .ruqya-item button:hover {
+    background-color: #0056b3;
+  }
+  

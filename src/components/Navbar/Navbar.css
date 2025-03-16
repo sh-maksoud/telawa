@@ -2,20 +2,38 @@
   background-color: #2C3E50;
   padding: 15px 20px;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
   color: white;
   font-size: 18px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.navbar-logo {
-  font-weight: bold;
-  font-size: 22px;
-  text-decoration: none;
-  color: white;
+/* العنوان الرئيسي في المنتصف */
+.navbar-title {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 10px;
 }
 
+.navbar-logo {
+  font-weight: bold;
+  font-size: 24px;
+  text-decoration: none;
+  color: white;
+  background-color: #00AA00;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  background-color: #008800;
+  transform: scale(1.1);
+}
+
+/* أيقونة القائمة للجوال */
 .menu-icon {
   display: none;
   font-size: 28px;
@@ -23,26 +41,33 @@
   color: white;
 }
 
-.navbar-links {
+/* حاوية الروابط */
+.navbar-links-container {
   display: flex;
-  flex-wrap: wrap; /* يسمح بانتقال العناصر إلى سطر جديد */
+  flex-direction: column;
   gap: 10px;
   max-width: 100%;
-  overflow-x: auto; /* تفعيل التمرير الأفقي عند الحاجة */
-  padding-bottom: 5px; /* لتجنب قطع العناصر في الأسفل */
 }
 
-.navbar-links a {
+/* تقسيم الروابط إلى صفين */
+.navbar-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.navbar-links-row a {
   color: white;
   text-decoration: none;
   padding: 8px 12px;
   border-radius: 5px;
-  transition: background-color 0.3s ease;
-  white-space: nowrap; /* منع كسر النص */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  white-space: nowrap;
+  background-color: #34495E;
 }
 
-.navbar-links a:hover {
-  /* background-color: rgba(255, 255, 255, 0.2); */
+.navbar-links-row a:hover {
   background-color: #00AA00;
   transform: scale(1.1);
 }
@@ -53,25 +78,30 @@
     display: block;
   }
 
-  .navbar-links {
+  .navbar-links-container {
     display: none;
     flex-direction: column;
     position: absolute;
-    top: 60px;
+    top: 80px;
     right: 0;
     background-color: #2C3E50;
     width: 100%;
-    text-align: right;
+    text-align: center;
     padding: 15px 0;
-    max-height: 80vh; /* الحد الأقصى لارتفاع القائمة حتى لا تتجاوز الشاشة */
-    overflow-y: auto; /* السماح بالتمرير العمودي */
+    max-height: 80vh;
+    overflow-y: auto;
   }
 
-  .navbar-links.active {
+  .navbar-links-container.active {
     display: flex;
   }
 
-  .navbar-links a {
+  .navbar-links-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar-links-row a {
     display: block;
     padding: 12px 20px;
   }

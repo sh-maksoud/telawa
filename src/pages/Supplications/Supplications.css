@@ -1,0 +1,36 @@
+.supplications-container {
+    background: linear-gradient(to bottom, #4a90e2, #1e3c72);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .supplications-container h2 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+  }
+  
+  .supplications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .supplication-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: transform 0.2s;
+  }
+  
+  .supplication-item:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+  }
+  

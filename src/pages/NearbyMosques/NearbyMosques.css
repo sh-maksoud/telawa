@@ -1,0 +1,43 @@
+.mosques-container {
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  font-size: 24px;
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+}
+
+.mosques-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.mosque-card {
+  background: white;
+  margin: 10px auto;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+}
+
+.mosque-card h3 {
+  color: #28a745;
+  margin-bottom: 5px;
+}
+
+.mosque-card p {
+  color: #555;
+  font-size: 14px;
+}

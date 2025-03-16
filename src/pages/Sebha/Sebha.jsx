@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Sebha.css"; // استيراد التنسيقات
+import "./Sebha.css"; 
 
 const Sebha = () => {
   const [count, setCount] = useState(0);
@@ -9,7 +9,6 @@ const Sebha = () => {
     setCount(count + 1);
   };
 
-  // إعادة تعيين العداد
   const resetCounter = () => {
     setCount(0);
   };

@@ -44,6 +44,9 @@
 
 
 
+
+
+
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 
@@ -72,13 +75,14 @@ const SurahPage = () => {
           </p>
           <hr />
 
-          <div className="text-right">
-            {surah.ayahs.map((ayah) => (
-              <p key={ayah.number} className="lead my-3">
-                {ayah.text} <span className="badge bg-secondary">({ayah.numberInSurah})</span>
-              </p>
-            ))}
-          </div>
+          <div className="text-center">
+  {surah.ayahs.map((ayah) => (
+    <p key={ayah.number} className="ayah-text">
+      {ayah.text} <span className="badge bg-secondary">({ayah.numberInSurah})</span>
+    </p>
+  ))}
+</div>
+
         </>
       ) : (
         <p>جاري تحميل السورة...</p>
