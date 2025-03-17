@@ -166,11 +166,36 @@ const wisdoms = [
   "كل يوم جديد هو فرصة جديدة لتكون أفضل."
 ];
 
+const challenges = [
+  "اقرأ 100 مرة سبحان الله وبحمده",
+  "صلِّ ركعتين قيام الليل",
+  "اقرأ سورة الكهف اليوم",
+  "تصدق ولو بمبلغ بسيط",
+  "احفظ آية جديدة من القرآن",
+  "ادعُ الله بـ10 أدعية مختلفة",
+  "استغفر الله 200 مرة",
+  "قل لا حول ولا قوة إلا بالله 50 مرة",
+  "ساعد شخصًا اليوم بكلمة طيبة",
+  "اقرأ 10 صفحات من القرآن",
+  "صلِّ الضحى ركعتين",
+  "ابتسم في وجه 5 أشخاص اليوم",
+  "اذكر الله 500 مرة بأي ذكر تحبه",
+  "صلِّ على النبي 100 مرة",
+  "لا تتحدث عن أحد بسوء اليوم",
+  "اقرأ سورة يس بنية قضاء الحاجة",
+  "قل أذكار الصباح والمساء كاملة",
+  "قل لا إله إلا الله 200 مرة",
+  "سامح شخصًا أخطأ في حقك",
+  "ادعُ الله بصدق ليغفر لك ذنوبك"
+];
+
 
 // اختيار حديث وحكمة اليوم بناءً على تاريخ اليوم الفعلي
 const todayIndex = parseInt(new Date().toISOString().split("T")[0].replace(/-/g, ""), 10);
 const dailyHadith = ahadith[todayIndex % ahadith.length];
 const dailyWisdom = wisdoms[todayIndex % wisdoms.length];
+const dailyChallenge = challenges[todayIndex % challenges.length];
+
 
 const Home = () => {
   const [challengeCompleted, setChallengeCompleted] = useState(false);
@@ -207,11 +232,12 @@ const Home = () => {
 
       <div className="bg-green-100 p-4 rounded-xl shadow daily-card">
         <h3 className="text-lg font-bold">🎯 تحدي اليوم</h3>
-        <p className="mt-2">اقرأ 100 مرة &quot;سبحان الله وبحمده&quot;</p>
+        <p className="mt-2">{dailyChallenge}</p>
         <button onClick={handleChallenge} disabled={challengeCompleted}
-          className={`mt-2 px-4 py-2 rounded-xl ${challengeCompleted ? "bg-gray-400" : "bg-green-500 text-white"}`}>
-          ✅ {challengeCompleted ? "تم الإنجاز" : "أنجزت التحدي"}
-        </button>
+        className={`mt-2 px-4 py-2 rounded-xl ${challengeCompleted ? "bg-gray-400" : "bg-green-500 text-white"}`}>
+        ✅ {challengeCompleted ? "تم الإنجاز" : "أنجز التحدي"}
+      </button>
+
       </div>
 
       <div className="buttons-container">

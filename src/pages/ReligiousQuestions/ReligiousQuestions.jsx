@@ -1,7 +1,8 @@
-import { useState } from "react";
+
+
+import { useState, useEffect } from "react";
 import "./ReligiousQuestions.css";
 
-// قائمة بالأسئلة والإجابات (يمكنك استبدالها بـ API لاحقًا)
 const questions = [
   { question: "ما هي السورة التي تعادل ثلث القرآن؟", answer: "سورة الإخلاص" },
   { question: "كم عدد أركان الإسلام؟", answer: "خمسة أركان" },
@@ -105,31 +106,45 @@ const questions = [
   { question: "من هي المرأة التي سمع الله شكواها من فوق سبع سماوات؟", answer: "خولة بنت ثعلبة" }
 ];
 
-const ReligiousQuestion = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [showAnswer, setShowAnswer] = useState(false);
 
-  const nextQuestion = () => {
-    setShowAnswer(false);
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % questions.length);
+  const ReligiousQuestion = () => {
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [showAnswer, setShowAnswer] = useState(false);
+  
+    // دالة لاختيار سؤال عشوائي
+    const getRandomQuestionIndex = () => Math.floor(Math.random() * questions.length);
+  
+    useEffect(() => {
+      // عند كل تحديث للصفحة، يتم اختيار سؤال عشوائي جديد
+      setCurrentIndex(getRandomQuestionIndex());
+    }, []);
+  
+    // دالة لتغيير السؤال يدويًا عند الضغط على "سؤال جديد"
+    const nextQuestion = () => {
+      setShowAnswer(false);
+      setCurrentIndex(getRandomQuestionIndex());
+    };
+  
+    return (
+      <div className="question-container">
+        <h2 className="question-title">❓ سؤال ديني اليوم</h2>
+        <p className="question-text">📜 {questions[currentIndex].question}</p>
+    
+        {showAnswer && <p className="answer-text">✅ {questions[currentIndex].answer}</p>}
+    
+        {/* ✅ هذا هو الحل: يجب أن يكون div الأزرار خارج شرط عرض الإجابة */}
+        <div className="buttons-container">
+          {!showAnswer && (
+            <button className="show-answer-btn" onClick={() => setShowAnswer(true)}>
+              👀 عرض الإجابة
+            </button>
+          )}
+    
+          <button className="next-question-btn" onClick={nextQuestion}>
+            🔄 سؤال جديد
+          </button>
+        </div>
+      </div>
+    );
   };
-
-  return (
-    <div className="question-container">
-      <h2 className="question-title">❓ سؤال ديني</h2>
-      <p className="question-text">📜 {questions[currentIndex].question}</p>
-
-      {showAnswer ? (
-        <p className="answer-text">✅ {questions[currentIndex].answer}</p>
-      ) : (
-        <button className="show-answer-btn" onClick={() => setShowAnswer(true)}>
-          👀 عرض الإجابة
-        </button>
-      )}
-
-      <button className="next-question-btn" onClick={nextQuestion}>🔄 سؤال جديد</button>
-    </div>
-  );
-};
-
 export default ReligiousQuestion;
