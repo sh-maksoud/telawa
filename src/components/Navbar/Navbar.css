@@ -1,3 +1,4 @@
+/* 🌟 تنسيق النافبار */
 .navbar {
   background-color: #2C3E50;
   padding: 15px 20px;
@@ -9,7 +10,7 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* العنوان الرئيسي في المنتصف */
+/* 🌟 العنوان الرئيسي */
 .navbar-title {
   display: flex;
   justify-content: center;
@@ -33,38 +34,45 @@
   transform: scale(1.1);
 }
 
-/* أيقونة القائمة للجوال */
+/* 🌟 أيقونة القائمة للجوال */
 .menu-icon {
   display: none;
   font-size: 28px;
   cursor: pointer;
   color: white;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
 }
 
-/* حاوية الروابط */
+/* 🌟 الروابط في النافبار */
 .navbar-links-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 1000px;
 }
 
-/* تقسيم الروابط إلى صفين */
+/* 🌟 تقسيم الروابط إلى صفوف */
 .navbar-links-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
 }
 
 .navbar-links-row a {
   color: white;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 5px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background-color: #34495E;
   transition: background-color 0.3s ease, transform 0.2s ease;
   white-space: nowrap;
-  background-color: #34495E;
+  text-align: center;
+  font-size: 16px;
+  min-width: 120px;
 }
 
 .navbar-links-row a:hover {
@@ -72,7 +80,7 @@
   transform: scale(1.1);
 }
 
-/* استجابة للجوال */
+/* 🌟 استجابة للجوال */
 @media (max-width: 768px) {
   .menu-icon {
     display: block;
@@ -80,32 +88,43 @@
 
   .navbar-links-container {
     display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 80px;
-    right: 0;
-    background-color: #2C3E50;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
+    height: 100vh; /* تغطية الشاشة بالكامل */
+    background-color: rgba(44, 62, 80, 0.95); /* لون داكن مع شفافية */
     text-align: center;
-    padding: 15px 0;
-    max-height: 80vh;
-    overflow-y: auto;
+    padding: 50px 20px;
+    overflow-y: auto; /* إضافة سكرول عند الحاجة */
+    z-index: 999;
   }
 
   .navbar-links-container.active {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   .navbar-links-row {
+    display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 15px;
   }
 
   .navbar-links-row a {
     display: block;
     padding: 12px 20px;
+    font-size: 18px;
+    background-color: #34495E;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .navbar-links-row a:hover {
+    background-color: #00AA00;
+    transform: scale(1.1);
   }
 }
-
-
-
