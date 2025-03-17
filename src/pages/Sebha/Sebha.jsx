@@ -78,7 +78,7 @@ const Sebha = () => {
 
   return (
     <div className="sebha-container">
-      <h1 className="fw-bold text-primary">📿 السبحة الإلكترونية</h1>
+      <h1 className="sebha-title">📿 السبحة الإلكترونية</h1>
       <p className="text-muted">اضغط على السبحة للعد</p>
 
       {/* السبحة الدائرية */}

@@ -21,7 +21,7 @@ const Ruqya = () => {
 
   return (
     <div className="ruqya-container">
-      <h2>📖 الرقية الشرعية</h2>
+      <h2 className="ruqya-title">📖 الرقية الشرعية</h2>
       <ul className="ruqya-list">
         {ruqyaList.map((item, index) => (
           <li key={index} className="ruqya-item">

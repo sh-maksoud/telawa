@@ -9,15 +9,18 @@
     box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease-in-out;
   }
+
+  .radio-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #ffcc00;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
   
   .radio-player:hover {
     transform: translateY(-5px);
-  }
-  .radio-player h2 {
-    text-align: center;
-    font-size: 28px;
-    color: #333;
-    margin-bottom: 20px;
   }
   
   .stream-item {

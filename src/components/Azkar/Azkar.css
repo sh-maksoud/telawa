@@ -13,7 +13,7 @@
 .azkar-title {
   font-size: 2.5rem;
   font-weight: bold;
-  color: #4CAF50;
+  color: #ffcc00;
   margin-bottom: 30px;
   letter-spacing: 1px;
 }
@@ -39,7 +39,7 @@
 
 .azkar-count {
   font-size: 1.3rem;
-  color: #FFD700; /* Gold color for count */
+  color: #FFD700;
   font-weight: bold;
   text-align: center;
   margin-bottom: 25px;
@@ -119,7 +119,7 @@
 .zekr-item {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* سيضمن توزيع العناصر بشكل ثابت */
+  justify-content: space-between;
   gap: 15px;
   margin: 12px 0;
   font-size: 1.1rem;
@@ -130,22 +130,22 @@
 }
 
 .counter-circle {
-  width: 40px; /* الحجم ثابت */
-  height: 40px; /* الحجم ثابت */
+  width: 40px; 
+  height: 40px;
   border-radius: 50%;
-  background: #4CAF50; /* لون أخضر */
+  background: #4CAF50;
   color: white;
   display: flex;
-  align-items: center; /* محاذاة النص عمودياً */
-  justify-content: center; /* محاذاة النص أفقياً */
+  align-items: center; 
+  justify-content: center;
   font-weight: bold;
-  font-size: 14px; /* حجم الخط مناسب */
-  text-align: center; /* محاذاة النص */
-  line-height: 1; /* يضمن محاذاة النص عمودياً */
-  padding: 0; /* تأكد من عدم وجود حشو إضافي داخل الدائرة */
-  min-width: 40px; /* ضمان أن يكون العرض لا يقل عن 40px */
-  min-height: 40px; /* ضمان أن يكون الارتفاع لا يقل عن 40px */
-  flex-shrink: 0; /* يمنع الدائرة من الانكماش */
+  font-size: 14px; 
+  text-align: center;
+  line-height: 1; 
+  padding: 0; 
+  min-width: 40px;
+  min-height: 40px; 
+  flex-shrink: 0;
 }
 
 .zekr-item button {
@@ -178,7 +178,7 @@
   .counter-circle {
     width: 35px;
     height: 35px;
-    font-size: 12px; /* تصغير حجم النص في الدائرة للأجهزة الصغيرة */
+    font-size: 12px; 
   }
 }
 
@@ -191,7 +191,7 @@
   .counter-circle {
     width: 30px;
     height: 30px;
-    font-size: 10px; /* تصغير حجم الدائرة وحجم النص أكثر للأجهزة الصغيرة */
+    font-size: 10px;
   }
 }
 

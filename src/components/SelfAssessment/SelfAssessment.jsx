@@ -33,7 +33,7 @@ const SelfAssessment = () => {
 
   return (
     <div className="self-assessment">
-      <h2>حاسبوا أنفسكم</h2>
+      <h2 className='self-assessment-title'>حاسبوا أنفسكم</h2>
       <ul>
         {Object.keys(checkedItems).map((key) => (
           <li key={key}>

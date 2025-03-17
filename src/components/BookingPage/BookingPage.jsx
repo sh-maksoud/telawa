@@ -14,7 +14,7 @@ const BookingPage = () => {
 
   return (
     <div className="booking-container">
-      <h2>📖 حجز جلسة حفظ القرآن الكريم</h2>
+      <h2 className="booking-title">📖 حجز تحفيظ قرآن أونلاين</h2>
       <div className="teachers-list">
         {teachers.map((teacher) => (
           <TeacherCard key={teacher.id} teacher={teacher} onSelect={setSelectedTeacher} />

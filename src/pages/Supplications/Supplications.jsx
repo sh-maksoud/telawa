@@ -35,7 +35,7 @@ const supplicationsList = [
 const Supplications = () => {
   return (
     <div className="supplications-container">
-      <h2>📖 أدعية من القرآن الكريم</h2>
+      <h2 className="supplications-title">📖 أدعية من القرآن الكريم</h2>
       <ul className="supplications-list">
         {supplicationsList.map((supplication, index) => (
           <li key={index} className="supplication-item">

@@ -1,13 +1,24 @@
 /* QuranReader.css */
+
+.quran-container {
 padding: 20px;
 background: #f8f9fa;
 min-height: 100vh;
 }
 
-.title {
+/* .title {
 font-size: 28px;
 color: #007bff;
 margin-bottom: 10px;
+} */
+
+.quran-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  color: #ffcc00;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
 }
 
 .subtitle {

@@ -27,7 +27,7 @@ const IslamicLectures = () => {
 
   return (
     <div className="lectures-container">
-      <h1 className="title">🎙 دروس دينية</h1>
+      <h1 className="islamic-lectures-title">🎙 دروس دينية</h1>
       <p className="subtitle">استمع إلى محاضرات قيمة تعزز إيمانك</p>
       <div className="lectures-list">
         {lectures.map((lecture) => (

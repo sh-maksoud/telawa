@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./PrayerTimes.css";
 
 const PrayerTimes = () => {
   const [city, setCity] = useState("Cairo");
@@ -41,7 +42,7 @@ const PrayerTimes = () => {
 
   return (
     <div className="container mt-4">
-      <h2 className="text-center mb-3">🕌 مواقيت الصلاة</h2>
+      <h2 className="text-center mb-3 prayer-title">🕌 مواقيت الصلاة</h2>
 
       {/* اختيار المدينة */}
       <div className="mb-3 text-center">

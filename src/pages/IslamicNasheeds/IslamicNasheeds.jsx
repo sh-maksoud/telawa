@@ -17,7 +17,7 @@ const IslamicNasheeds = () => {
 
   return (
     <div className="nasheed-container">
-      <h2>🎵 الأناشيد الإسلامية</h2>
+      <h2 className="nasheed-title">🎵 الأناشيد الإسلامية</h2>
       <ul className="nasheed-list">
         {nasheeds.map((nasheed, index) => (
           <li key={index} className="nasheed-item">

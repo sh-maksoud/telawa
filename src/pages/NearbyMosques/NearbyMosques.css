@@ -6,10 +6,19 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.title {
+/* .title {
   font-size: 24px;
   color: #007bff;
   margin-bottom: 20px;
+} */
+
+.nearby-mosques-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  color: #ffcc00;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
 }
 
 .error-message {

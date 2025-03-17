@@ -84,7 +84,7 @@ const QuranReader = () => {
 
   return (
     <div className="reader-container">
-      <h1 className="title">📖 المصحف الإلكتروني</h1>
+      <h1 className="quran-title">📖 المصحف الإلكتروني</h1>
       <p className="subtitle">اقرأ واستمع للقرآن الكريم مع التفسير</p>
 
       <h2 className="section-title">📖 قراءة القرآن</h2>

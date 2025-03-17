@@ -116,7 +116,7 @@ const ReligiousQuestion = () => {
 
   return (
     <div className="question-container">
-      <h2>❓ سؤال ديني</h2>
+      <h2 className="question-title">❓ سؤال ديني</h2>
       <p className="question-text">📜 {questions[currentIndex].question}</p>
 
       {showAnswer ? (

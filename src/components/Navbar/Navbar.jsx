@@ -26,7 +26,8 @@ const Navbar = () => {
     { path: "/ruqya", label: "🛡️ الرقية الشرعية" },
     { path: "/booking", label: "📌 حجز تحفيظ قرآن أونلاين" },
     { path: "/religious-questions", label: "🤔 أسئلة دينية" },
-  ];
+    { path: "/hajj-umrah-details", label: "🌆 حج و عمرة" }, 
+    ];
 
   return (
     <nav className="navbar">
@@ -52,7 +53,7 @@ const Navbar = () => {
           ))}
         </div>
         <div className="navbar-links-row">
-          {links.slice(8, 16).map((link, index) => (
+          {links.slice(8).map((link, index) => (
             <Link key={index} to={link.path} onClick={closeMenu}>
               {link.label}
             </Link>

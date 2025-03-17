@@ -231,6 +231,7 @@ const Home = () => {
         <Link to="/ruqya" className="btn-custom">🛡️ الرقية الشرعية</Link>
         <Link to="/booking" className="btn-custom">📌 حجز تحفيظ قرآن أونلاين</Link>
         <Link to="/religious-questions" className="btn-custom">🤔 أسئلة دينية</Link>
+        <Link to="/hajj-umrah-details" className="btn-custom">🌆 حج و عمرة</Link>
       </div>
     </div>
   );

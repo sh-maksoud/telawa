@@ -49,7 +49,7 @@ const NearbyMosques = () => {
 
   return (
     <div className="mosques-container">
-      <h1 className="title">🕌 المساجد القريبة منك</h1>
+      <h1 className="nearby-mosques-title">🕌 المساجد القريبة منك</h1>
       {error && <p className="error-message">{error}</p>} {/* ✅ عرض الخطأ عند الحاجة */}
       {!location && !error && <p>جاري تحديد موقعك...</p>}
 

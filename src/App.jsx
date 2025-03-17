@@ -23,6 +23,7 @@ import IslamicNasheeds from "./pages/IslamicNasheeds/IslamicNasheeds";
 import Ruqya from "./pages/Ruqya/Ruqya";
 import BookingPage from "./components/BookingPage/BookingPage";
 import SelfAssessment from "./components/SelfAssessment/SelfAssessment";
+import HajjUmrahDetails from "./pages/HajjUmrahDetails/HajjUmrahDetails";
 import Footer from "./components/Footer";
 import moment from "moment-hijri"; 
 import ReligiousQuestions from "./pages/ReligiousQuestions/ReligiousQuestions";
@@ -93,6 +94,7 @@ function App() {
           <Route path="/ruqya" element={<Ruqya />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/religious-questions" element={<ReligiousQuestions />} />
+          <Route path="/hajj-umrah-details" element={<HajjUmrahDetails />} />
         </Routes>
         
         <Footer />

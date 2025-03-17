@@ -15,7 +15,7 @@ const RadioPlayer = () => {
 
   return (
     <div className="radio-player">
-      <h2>البث المباشر</h2>
+      <h2 className="radio-title">البث المباشر</h2>
 
       {streams.map((stream, index) => (
         <div key={index} className="stream-item">

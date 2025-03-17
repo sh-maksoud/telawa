@@ -289,7 +289,7 @@ const Azkar = () => {
 
   return (
     <div className="azkar-container">
-      <h2>الأذكار</h2>
+      <h2 className="azkar-title">الأذكار</h2>
       <div className="buttons">
         <button onClick={() => handleCategoryChange("morning")}>أذكار الصباح</button>
         <button onClick={() => handleCategoryChange("evening")}>أذكار المساء</button>
@@ -304,50 +304,7 @@ const Azkar = () => {
           </li>
         ))}
       </ul>
-{/* 
-      👇 إضافة بعض الأنماط لتنسيق الدائرة 👇
-      <style>
-        {`
-          .azkar-container {
-            text-align: center;
-            font-family: Arial, sans-serif;
-          }
-          .buttons button {
-            margin: 5px;
-            padding: 8px 12px;
-            border: none;
-            background: #4CAF50;
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-          }
-          .zekr-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin: 10px 0;
-            font-size: 18px;
-          }
-          .counter-circle {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            background: #007BFF;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 16px;
-          }
-          button {
-            font-size: 20px;
-            padding: 5px 10px;
-            cursor: pointer;
-          }
-        `}
-      </style> */}
+
     </div>
   );
 };

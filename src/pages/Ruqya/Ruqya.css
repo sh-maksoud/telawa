@@ -6,6 +6,15 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   }
   
+  .ruqya-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #ffcc00;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+  
   .ruqya-list {
     list-style: none;
     padding: 0;
