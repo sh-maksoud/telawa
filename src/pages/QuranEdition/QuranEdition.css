@@ -1,9 +1,18 @@
 .quran-container {
     max-width: 800px;
-    margin: auto;
+    margin: 20px auto;
     padding: 20px;
     text-align: center;
     font-family: Arial, sans-serif;
+  }
+  
+  .quran-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #ffcc00;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
   }
   
   .dark-mode {

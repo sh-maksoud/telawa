@@ -45,7 +45,7 @@ function WuduPrayer() {
 
   return (
     <div className="wudu-prayer-container">
-      <h1>{`تعليم الوضوء و تعليم الصلاة`}</h1>
+      <h1 className="wudu-prayer-title">{`تعليم الوضوء و تعليم الصلاة`}</h1>
       <h2>{isWudu ? "تعليم الوضوء" : "تعليم الصلاة"}</h2>
       <div className="step-box">
         <h2>{steps[currentStep].title}</h2>

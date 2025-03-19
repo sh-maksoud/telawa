@@ -570,7 +570,7 @@ function QuranEdition() {
 
   return (
     <div className={`quran-container ${darkMode ? "dark-mode" : ""}`}>
-      <h1>📖 المصحف الإلكتروني</h1>
+      <h1 className="quran-title">📖 المصحف الإلكتروني</h1>
 
       {/* تبديل وضع القراءة */}
       <button className="toggle-mode" onClick={toggleDarkMode}>

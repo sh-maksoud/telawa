@@ -258,8 +258,9 @@ const Home = () => {
         <Link to="/booking" className="btn-custom">📌 حجز تحفيظ قرآن أونلاين</Link>
         <Link to="/religious-questions" className="btn-custom">🤔 أسئلة دينية</Link>
         <Link to="/hajj-umrah-details" className="btn-custom">🌆 حج و عمرة</Link>
-        <Link to="/quran-edition" className="btn-custom">🌆  قرآن كريم</Link>
+        <Link to="/quran-edition" className="btn-custom">🌆   المصحف الإلكتروني </Link>
         <Link to="/wudu-prayer" className="btn-custom">🚿 تعليم الوضوء والصلاة</Link>
+        <Link to="/fasting-status" className="btn-custom"> 🌙 حالة الصيام اليوم</Link>
       </div>
     </div>
   );

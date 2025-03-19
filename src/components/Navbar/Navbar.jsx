@@ -27,8 +27,9 @@ const Navbar = () => {
     { path: "/booking", label: "📌 حجز تحفيظ قرآن أونلاين" },
     { path: "/religious-questions", label: "🤔 أسئلة دينية" },
     { path: "/hajj-umrah-details", label: "🌆 حج و عمرة" }, 
-    { path: "/quran-edition", label: "🌆  قرآن كريم" }, 
-    { path: "/wudu-prayer", label: "🚿 تعليم الوضوء والصلاة" }
+    { path: "/quran-edition", label: "🌆   المصحف الإلكتروني" }, 
+    { path: "/wudu-prayer", label: "🚿 تعليم الوضوء والصلاة" },
+    { path: "/fasting-status", label: "🌙 حالة الصيام اليوم " }
   ];
 
   return (

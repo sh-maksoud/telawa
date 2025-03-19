@@ -29,6 +29,7 @@ import moment from "moment-hijri";
 import ReligiousQuestions from "./pages/ReligiousQuestions/ReligiousQuestions";
 import QuranEdition from "./pages/QuranEdition/QuranEdition"
 import WuduPrayer from "./pages/WuduPrayer/WuduPrayer"
+import FastingStatus from "./components/FastingStatus/FastingStatus";
 import "./App.css";
 import { useState, useEffect } from "react";
 
@@ -99,6 +100,7 @@ function App() {
           <Route path="/hajj-umrah-details" element={<HajjUmrahDetails />} />
           <Route path="/quran-edition" element={<QuranEdition />} />
           <Route path="/wudu-prayer" element={<WuduPrayer />} />
+          <Route path="/fasting-status" element={<FastingStatus />} />
 
           
         </Routes>
