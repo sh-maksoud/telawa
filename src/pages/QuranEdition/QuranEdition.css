@@ -1,0 +1,63 @@
+.quran-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  .dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+  }
+  
+  .toggle-mode, .show-saved, .play-all {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .ayah-item {
+    list-style: none;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .audio-btn, .save-btn, .tafseer-btn {
+    margin: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+  }
+  
+  .audio-btn {
+    background: green;
+    color: white;
+  }
+  
+  .save-btn {
+    background: orange;
+    color: white;
+  }
+  
+  .tafseer-btn {
+    background: purple;
+    color: white;
+  }
+  
+  .tafseer-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+  }
+  
+  .tafseer-box h3 {
+    margin: 0 0 10px;
+  }
+  

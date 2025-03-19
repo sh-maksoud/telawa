@@ -27,6 +27,8 @@ import HajjUmrahDetails from "./pages/HajjUmrahDetails/HajjUmrahDetails";
 import Footer from "./components/Footer";
 import moment from "moment-hijri"; 
 import ReligiousQuestions from "./pages/ReligiousQuestions/ReligiousQuestions";
+import QuranEdition from "./pages/QuranEdition/QuranEdition"
+import WuduPrayer from "./pages/WuduPrayer/WuduPrayer"
 import "./App.css";
 import { useState, useEffect } from "react";
 
@@ -95,6 +97,10 @@ function App() {
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/religious-questions" element={<ReligiousQuestions />} />
           <Route path="/hajj-umrah-details" element={<HajjUmrahDetails />} />
+          <Route path="/quran-edition" element={<QuranEdition />} />
+          <Route path="/wudu-prayer" element={<WuduPrayer />} />
+
+          
         </Routes>
         
         <Footer />

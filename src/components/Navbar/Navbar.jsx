@@ -27,7 +27,9 @@ const Navbar = () => {
     { path: "/booking", label: "📌 حجز تحفيظ قرآن أونلاين" },
     { path: "/religious-questions", label: "🤔 أسئلة دينية" },
     { path: "/hajj-umrah-details", label: "🌆 حج و عمرة" }, 
-    ];
+    { path: "/quran-edition", label: "🌆  قرآن كريم" }, 
+    { path: "/wudu-prayer", label: "🚿 تعليم الوضوء والصلاة" }
+  ];
 
   return (
     <nav className="navbar">
