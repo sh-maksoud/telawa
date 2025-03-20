@@ -240,8 +240,7 @@
 
 
 
-
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "./FastingStatus.css";
 
 const FastingStatus = () => {
@@ -249,22 +248,25 @@ const FastingStatus = () => {
   const [fastingTimes, setFastingTimes] = useState(null);
   const [error, setError] = useState(null);
   const [countdown, setCountdown] = useState(null);
-  const countdownInterval = useRef(null);
 
-  const fetchLocation = async () => {
-    setError(null); // إعادة تعيين الأخطاء
-    try {
-      const position = await new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject);
-      });
-      const { latitude, longitude } = position.coords;
-      setLocation({ lat: latitude, lng: longitude });
-      fetchFastingTimes(latitude, longitude);
-    } catch (error) {
-      console.error("❌ خطأ في تحديد الموقع:", error);
-      setError("❌ تعذر تحديد الموقع، الرجاء تمكين GPS والمحاولة مرة أخرى.");
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setLocation({ lat: latitude, lng: longitude });
+          fetchFastingTimes(latitude, longitude);
+        },
+        (err) => {
+          console.error("تعذر تحديد الموقع:", err);
+          setError("تعذر تحديد الموقع، الرجاء تمكين GPS");
+        },
+        { enableHighAccuracy: true }
+      );
+    } else {
+      setError("المتصفح لا يدعم تحديد الموقع الجغرافي.");
     }
-  };
+  }, []);
 
   const fetchFastingTimes = useCallback(async (lat, lng) => {
     console.log("📍 جلب مواقيت الصيام للموقع:", lat, lng);
@@ -280,7 +282,9 @@ const FastingStatus = () => {
       }
 
       setFastingTimes(data.data.timings);
+      setError(null); // ✅ إزالة الخطأ بعد نجاح الجلب
       console.log("🌇 موعد الإفطار:", data.data.timings.Maghrib);
+      
       startCountdown(data.data.timings.Maghrib);
     } catch (error) {
       console.error("❌ خطأ أثناء جلب مواقيت الإمساك والإفطار:", error);
@@ -288,32 +292,53 @@ const FastingStatus = () => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchLocation(); // استدعاء الموقع عند تحميل المكون
+  const startCountdown = (maghribTime) => {
+    if (!maghribTime) return;
 
-    return () => {
-      if (countdownInterval.current) {
-        clearInterval(countdownInterval.current);
+    const [hours, minutes] = maghribTime.split(":");
+    const maghrib = new Date();
+    maghrib.setHours(hours, minutes, 0, 0);
+
+    const updateCountdown = () => {
+      const now = new Date();
+      const diff = maghrib - now;
+
+      if (diff > 0) {
+        setCountdown(diff);
+      } else {
+        setCountdown(0);
       }
     };
-  }, []);
+
+    updateCountdown(); // تحديث أولي
+    const interval = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(interval); // تنظيف المؤقت عند التغيير
+  };
+
+  const formatTime = (ms) => {
+    if (!ms || ms <= 0) return "🍽️ حان وقت الإفطار!";
+    const hours = Math.floor(ms / (1000 * 60 * 60));
+    const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((ms % (1000 * 60)) / 1000);
+    return `⏳ ${hours}h ${minutes}m ${seconds}s`;
+  };
 
   return (
     <div className="fasting-container">
       <h2 className="fasting-title">🌙 حالة الصيام اليوم</h2>
       {error && <p className="error-message">{error}</p>}
-      {error && (
-        <button className="retry-button" onClick={fetchLocation}>
-          🔄 إعادة المحاولة
-        </button>
-      )}
       {location && fastingTimes ? (
-        <div>
-          <p className="fasting-info">🕰️ الإمساك: {fastingTimes.Imsak}</p>
-          <p className="fasting-info">🌇 الإفطار: {fastingTimes.Maghrib}</p>
-        </div>
-      ) : (
-        <p className="fasting-info">📍 جاري تحديد موقعك...</p>
+         <div>
+         <p className="fasting-info">🕰️ الإمساك: {fastingTimes.Imsak}</p>
+         <p className="fasting-info">🌇 الإفطار: {fastingTimes.Maghrib}</p>
+         <p className="fasting-info countdown-label">⏳ باقي على أذان المغرب:</p>
+         <p className={`timer ${countdown > 0 ? "countdown-active" : "countdown-end"}`}>
+           {formatTime(countdown)}
+         </p>
+       </div>
+     ) : (
+       <p className="fasting-info">📍 جاري تحديد موقعك...</p>
       )}
     </div>
   );
