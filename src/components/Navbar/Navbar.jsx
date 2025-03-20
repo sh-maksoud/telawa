@@ -54,7 +54,7 @@ const Navbar = () => {
       {/* الروابط */}
       <div className={`navbar-links-container ${menuOpen ? "active" : ""}`}>
         <div className="navbar-links-row">
-          {links.slice(0, 8).map((link, index) => (
+          {links.slice(0).map((link, index) => (
             <Link key={index} to={link.path} onClick={closeMenu}>
               {link.label}
             </Link>
