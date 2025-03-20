@@ -261,6 +261,12 @@ const Home = () => {
         <Link to="/quran-edition" className="btn-custom">🌆   المصحف الإلكتروني </Link>
         <Link to="/wudu-prayer" className="btn-custom">🚿 تعليم الوضوء والصلاة</Link>
         <Link to="/fasting-status" className="btn-custom"> 🌙 حالة الصيام اليوم</Link>
+        <Link to="/tajweed-rules" className="btn-custom">📚 انواع التجويد</Link>
+        <Link to="/prayer-types" className="btn-custom">🕌 انواع الصلوات</Link>
+        <Link to="/hisn-muslim" className="btn-custom">🤲 حصن المسلم</Link>
+        <Link to="/quran-words" className="btn-custom">🔍 معاني كلمات القرآن الصعبة</Link>
+    
+      
       </div>
     </div>
   );

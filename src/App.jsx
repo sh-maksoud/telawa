@@ -30,6 +30,13 @@ import ReligiousQuestions from "./pages/ReligiousQuestions/ReligiousQuestions";
 import QuranEdition from "./pages/QuranEdition/QuranEdition"
 import WuduPrayer from "./pages/WuduPrayer/WuduPrayer"
 import FastingStatus from "./components/FastingStatus/FastingStatus";
+import TajweedRules from "./pages/TajweedRules/TajweedRules";
+import PrayerTypes from "./pages/PrayerTypes/PrayerTypes";
+import HisnMuslim from "./pages/HisnMuslim/HisnMuslim";
+import QuranWords from "./pages/QuranWords/QuranWords";
+// import QuranParsing from "./pages/QuranParsing/QuranParsing";
+
+
 import "./App.css";
 import { useState, useEffect } from "react";
 
@@ -101,6 +108,11 @@ function App() {
           <Route path="/quran-edition" element={<QuranEdition />} />
           <Route path="/wudu-prayer" element={<WuduPrayer />} />
           <Route path="/fasting-status" element={<FastingStatus />} />
+          <Route path="/tajweed-rules" element={<TajweedRules />} />
+          <Route path="/prayer-types" element={<PrayerTypes />} />
+          <Route path="/hisn-muslim" element={<HisnMuslim />} />
+          <Route path="/quran-words" element={<QuranWords />} />
+          {/* <Route path="/quran-parsing" element={<QuranParsing />} /> */}
 
           
         </Routes>

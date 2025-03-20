@@ -29,7 +29,12 @@ const Navbar = () => {
     { path: "/hajj-umrah-details", label: "🌆 حج و عمرة" }, 
     { path: "/quran-edition", label: "🌆   المصحف الإلكتروني" }, 
     { path: "/wudu-prayer", label: "🚿 تعليم الوضوء والصلاة" },
-    { path: "/fasting-status", label: "🌙 حالة الصيام اليوم " }
+    { path: "/fasting-status", label: "🌙 حالة الصيام اليوم " },
+    { path: "/tajweed-rules", label: "📚 انواع التجويد" },
+    { path: "/prayer-types", label: "🕌 انواع الصلوات" },
+    { path: "/hisn-muslim", label: "🤲 حصن المسلم" },
+    { path: "/quran-words", label: "🔍 معاني كلمات القرآن الصعبة" },
+    // { path: "/quran-parsing", label: "✍️ إعراب القرآن" },
   ];
 
   return (

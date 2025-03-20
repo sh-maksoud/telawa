@@ -1,0 +1,76 @@
+.prayertypes-main-content {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    background: #f8f8f8;
+    border-radius: 0 0 12px 12px;
+    min-height: 300px; /* الحد الأدنى لارتفاع القسم */
+  }
+  
+  /* القائمة الجانبية */
+  .prayertypes-sidebar {
+    flex: 1;
+    padding: 20px;
+    background: #f8f8f8;
+    border-right: 2px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  /* المحتوى */
+  .prayertypes-content {
+    flex: 2; /* يجعل المحتوى يأخذ المساحة المناسبة */
+    padding: 20px;
+    text-align: right;
+    min-height: 200px; /* تجنب أن يصبح المحتوى صغيرًا جدًا */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* عند عدم اختيار أي نوع صلاة، يبقى المحتوى في المنتصف */
+  .content:empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 18px;
+  }
+  
+  /* تفاصيل الصلاة */
+  .prayer-item {
+    background: #f0f0f0;
+    padding: 15px;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+    width: 100%; /* ضمان أن يأخذ المحتوى العرض الكامل */
+  }
+  
+  .prayer-item.active {
+    background: #28a745;
+    color: white;
+    font-weight: bold;
+  }
+  
+  /* تحسين التخطيط في الشاشات الصغيرة */
+  @media (max-width: 768px) {
+    .prayertypes-main-content {
+      flex-direction: column;
+    }
+  
+    .prayertypes-sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 2px solid #ddd;
+      padding: 10px;
+    }
+  
+    .prayertypes-content {
+      width: 100%;
+      padding: 10px;
+      min-height: 250px; /* لضمان بقاء المحتوى واضحًا */
+    }
+  }
+  
