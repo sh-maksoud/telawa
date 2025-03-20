@@ -6,10 +6,11 @@ import { ToastContainer } from "react-toastify";
 import Header from "./components/Header/Header";
 import Navbar from "./components/Navbar/Navbar"; 
 import Azkar from "./components/Azkar/Azkar";
+import { RadioProvider } from "./context/RadioContext";
 import RadioPlayer from "./components/RadioPlayer/RadioPlayer";
 import PrayerTimes from "./components/PrayerTimes/PrayerTimes";
 import QuranReader from "./components/Quran/QuranReader";
-import { RadioProvider } from "./context/RadioContext";
+
 import SurahPage from "./components/Quran/SurahPage";
 import Home from "./pages/Home/Home";
 import Sebha from "./pages/Sebha/Sebha";
@@ -56,8 +57,9 @@ function App() {
   const hijriDate = moment(currentTime).format("iD iMMMM iYYYY هـ");
 
   return (
-    <RadioProvider>
+    
     <Router>
+      <RadioProvider>
       <div className="App">
         <Header />
 
@@ -116,11 +118,13 @@ function App() {
 
           
         </Routes>
+
         
         <Footer />
       </div>
+      </RadioProvider>
     </Router>
-    </RadioProvider>
+    
   );
 }
 

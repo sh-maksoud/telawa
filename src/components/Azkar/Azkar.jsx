@@ -1,6 +1,6 @@
 
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./Azkar.css";
 
 const azkarData = {
@@ -269,15 +269,19 @@ const azkarData = {
   ],
 };
 
+
+
 const Azkar = () => {
   const [category, setCategory] = useState("morning");
   const [counters, setCounters] = useState(
-    Object.fromEntries(azkarData.morning.map((_, i) => [i, 0])) // البدء من 0
+    Object.fromEntries(azkarData.morning.map((_, i) => [i, 0])) 
   );
-
+   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [category]);
   const handleCategoryChange = (newCategory) => {
     setCategory(newCategory);
-    setCounters(Object.fromEntries(azkarData[newCategory].map((_, i) => [i, 0]))); // إعادة التهيئة للصفر
+    setCounters(Object.fromEntries(azkarData[newCategory].map((_, i) => [i, 0]))); 
   };
 
   const handleIncrease = (index) => {
@@ -291,22 +295,37 @@ const Azkar = () => {
     <div className="azkar-container">
       <h2 className="azkar-title">الأذكار</h2>
       <div className="buttons">
-        <button onClick={() => handleCategoryChange("morning")}>أذكار الصباح</button>
-        <button onClick={() => handleCategoryChange("evening")}>أذكار المساء</button>
-        <button onClick={() => handleCategoryChange("sleep")}>أذكار النوم</button>
+        <button 
+          onClick={() => handleCategoryChange("morning")}
+          className={category === "morning" ? "active" : ""}
+        >
+          أذكار الصباح
+        </button>
+        <button 
+          onClick={() => handleCategoryChange("evening")}
+          className={category === "evening" ? "active" : ""}
+        >
+          أذكار المساء
+        </button>
+        <button 
+          onClick={() => handleCategoryChange("sleep")}
+          className={category === "sleep" ? "active" : ""}
+        >
+          أذكار النوم
+        </button>
       </div>
       <ul>
         {azkarData[category].map((zekr, index) => (
           <li key={index} className="zekr-item">
-            {zekr.text}
+            <span className="zekr-text">{zekr.text}</span>
             <div className="counter-circle">{counters[index]}</div>
             <button onClick={() => handleIncrease(index)}>➕</button>
           </li>
         ))}
       </ul>
-
     </div>
   );
+  
 };
 
 export default Azkar;

@@ -1,39 +1,3 @@
-// import { createContext, useState, useRef, useEffect } from "react";
-
-// export const RadioContext = createContext();
-
-// export const RadioProvider = ({ children }) => {
-//   const [activeStream, setActiveStream] = useState(null);
-//   const audioRef = useRef(new Audio()); // إنشاء مشغل صوتي ثابت
-
-//   // تحديث الصوت عند تغيير الـ stream
-//   useEffect(() => {
-//     if (activeStream) {
-//       audioRef.current.src = activeStream;
-//       audioRef.current.play();
-//     } else {
-//       audioRef.current.pause();
-//       audioRef.current.src = "";
-//     }
-//   }, [activeStream]);
-
-//   const handlePlayStream = (streamUrl) => {
-//     if (activeStream === streamUrl) {
-//       setActiveStream(null);
-//     } else {
-//       setActiveStream(streamUrl);
-//     }
-//   };
-
-//   return (
-//     <RadioContext.Provider value={{ activeStream, handlePlayStream }}>
-//       {children}
-//     </RadioContext.Provider>
-//   );
-// };
-
-
-
 
 // import { createContext, useState, useEffect } from "react";
 
@@ -43,23 +7,37 @@
 //   const [activeStream, setActiveStream] = useState(localStorage.getItem("activeStream") || null);
 
 //   useEffect(() => {
-//     if (activeStream) {
-//       localStorage.setItem("activeStream", activeStream); // حفظ البث الحالي في LocalStorage
+//     const audioElement = document.getElementById("radio-audio");
 
-//       const audioElement = document.getElementById("radio-audio");
+//     if (activeStream) {
+//       localStorage.setItem("activeStream", activeStream);
+
 //       if (audioElement) {
 //         audioElement.pause();
 //         audioElement.src = activeStream;
 //         audioElement.load();
 //         audioElement.play().catch(err => console.log("AutoPlay Blocked:", err));
 //       }
+//     } else {
+//       // إيقاف الصوت وتفريغ المصدر عند عدم وجود بث نشط
+//       if (audioElement) {
+//         audioElement.pause();
+//         audioElement.src = "";
+//       }
 //     }
 //   }, [activeStream]);
 
 //   const handlePlayStream = (streamUrl) => {
+//     const audioElement = document.getElementById("radio-audio");
+
 //     if (activeStream === streamUrl) {
 //       setActiveStream(null);
-//       localStorage.removeItem("activeStream"); // إزالة البث عند التوقف
+//       localStorage.removeItem("activeStream");
+
+//       if (audioElement) {
+//         audioElement.pause();
+//         audioElement.src = ""; // تفريغ المصدر لضمان الإيقاف الكامل
+//       }
 //     } else {
 //       setActiveStream(streamUrl);
 //     }
@@ -91,6 +69,7 @@
 
 
 
+
 import { createContext, useState, useEffect } from "react";
 
 export const RadioContext = createContext();
@@ -101,17 +80,15 @@ export const RadioProvider = ({ children }) => {
   useEffect(() => {
     const audioElement = document.getElementById("radio-audio");
 
-    if (activeStream) {
-      localStorage.setItem("activeStream", activeStream);
-
-      if (audioElement) {
+    if (activeStream && audioElement) {
+      if (audioElement.src !== activeStream) { // تأكد من عدم إعادة التشغيل إذا كان نفس الرابط
+        localStorage.setItem("activeStream", activeStream);
         audioElement.pause();
         audioElement.src = activeStream;
         audioElement.load();
         audioElement.play().catch(err => console.log("AutoPlay Blocked:", err));
       }
     } else {
-      // إيقاف الصوت وتفريغ المصدر عند عدم وجود بث نشط
       if (audioElement) {
         audioElement.pause();
         audioElement.src = "";

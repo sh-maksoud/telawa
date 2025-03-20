@@ -1,72 +1,130 @@
 .radio-player {
-    margin-top: 30px; 
-    padding: 25px;
-    max-width: 1000px;
-    width: 100%;
-    margin: 30px auto;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease-in-out;
+  margin-top: 30px;
+  padding: 25px;
+  max-width: 1000px;
+  width: 90%;
+  margin: 30px auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+  text-align: center;
+}
+
+/* العنوان الرئيسي */
+.radio-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #ffcc00;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* تأثير التحريك عند تمرير الماوس */
+.radio-player:hover {
+  transform: translateY(-5px);
+}
+
+/* تنسيق عناصر البث */
+.stream-item {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* تنسيق عنوان البث */
+.stream-item h3 {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* تنسيق الأزرار */
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* تحسين عرض iframe */
+iframe {
+  width: 100%;
+  height: 400px;
+  border-radius: 8px;
+}
+
+/* إخفاء مشغل الصوت الافتراضي */
+audio {
+  display: none;
+}
+
+/* ✅ تحسين التصميم للأجهزة الصغيرة */
+@media (max-width: 768px) {
+  .radio-player {
+      padding: 20px;
+      width: 95%;
   }
 
   .radio-title {
-    font-size: 2.5rem;
-    font-weight: bold;
-    text-align: center;
-    color: #ffcc00;
-    margin-bottom: 30px;
-    letter-spacing: 1px;
+      font-size: 1.8rem;
   }
-  
-  .radio-player:hover {
-    transform: translateY(-5px);
-  }
-  
+
   .stream-item {
-    margin-bottom: 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+      flex-direction: column;
+      text-align: center;
   }
-  
+
   .stream-item h3 {
-    font-size: 20px;
-    color: #444;
-    margin-bottom: 10px;
+      font-size: 1.1rem;
   }
-  
+
   button {
-    padding: 12px 25px;
-    font-size: 18px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
   }
-  
-  button:hover {
-    background-color: #0056b3;
-  }
-  
-  button:focus {
-    outline: none;
-  }
-  
-  button:disabled {
-    /* background-color: #cccccc; */
-    cursor: not-allowed;
-  }
-  
+
   iframe {
-    width: 100%;
-    height: 450px;
-    border-radius: 8px;
+      height: 300px;
   }
-  
-  audio {
-    display: none;
+}
+
+/* ✅ تحسين التصميم للأجهزة الأصغر مثل الهواتف */
+@media (max-width: 480px) {
+  .radio-title {
+      font-size: 1.5rem;
   }
-  
+
+  .stream-item h3 {
+      font-size: 1rem;
+  }
+
+  button {
+      font-size: 14px;
+      padding: 8px 16px;
+  }
+
+  iframe {
+      height: 250px;
+  }
+}

@@ -7,12 +7,13 @@
   border-radius: 15px;
   position: relative;
   overflow: hidden;
+  max-width: 100%;
 }
 
 /* تأثير النجوم (نقاط مضيئة) */
 .home-container::before {
   content: "";
-  /* position: absolute; */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -38,6 +39,7 @@
   display: inline-block;
   position: relative;
   z-index: 1;
+  max-width: 100%;
 }
 
 /* عنوان الترحيب */
@@ -46,6 +48,12 @@
   font-weight: bold;
   position: relative;
   z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .welcome-text {
+    font-size: 2rem;
+  }
 }
 
 /* نص العلامة التجارية */
@@ -60,6 +68,9 @@
   color: #E6E6E6;
   position: relative;
   z-index: 1;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* أزرار التنقل */
@@ -85,12 +96,19 @@
   cursor: pointer; /* إصلاح مشكلة المؤشر */
 }
 
-/* تأثير عند التحويم */
 .btn-custom:hover {
   background-color: #00AA00;
   transform: scale(1.1);
 }
 
+@media (max-width: 500px) {
+  .btn-custom {
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+}
+
+/* صندوق الحديث */
 .hadith-box {
   background: linear-gradient(135deg, #fdfbfb, #ebedee);
   padding: 20px;
@@ -132,9 +150,7 @@
   border-radius: 8px;
 }
 
-
-
-
+/* صندوق المعلومات اليومية */
 .daily-card {
   background: linear-gradient(135deg, #1E3D79, #4A69BB);
   border-radius: 15px;
@@ -164,7 +180,7 @@
   font-weight: bold;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 768px) {
   .daily-card {
     max-width: 90%;
     padding: 15px;
@@ -174,5 +190,20 @@
   }
   .daily-card p {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-container {
+    padding: 2rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .daily-card {
+    max-width: 95%;
   }
 }
