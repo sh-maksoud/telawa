@@ -147,7 +147,6 @@
 
 
 
-
 import { createContext, useState, useEffect } from "react";
 import PropTypes from 'prop-types';
 
@@ -173,6 +172,8 @@ export const RadioProvider = ({ children }) => {
             await audioElement.play();
           } catch (err) {
             console.log("AutoPlay Blocked:", err);
+            // إظهار زر تشغيل يدوي إذا فشل التشغيل التلقائي
+            alert("الرجاء النقر على زر التشغيل لتشغيل البث.");
           }
         };
 
