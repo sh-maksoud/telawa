@@ -351,11 +351,7 @@
 
 
 
-
-
-
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "./FastingStatus.css";
 
 const FastingStatus = () => {
@@ -363,32 +359,39 @@ const FastingStatus = () => {
   const [fastingTimes, setFastingTimes] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [countdown, setCountdown] = useState(null);
+  const [retry, setRetry] = useState(0); // متغير لإعادة المحاولة
 
-  const fetchFastingTimes = async (lat, lng) => {
+  // دالة تحديد الموقع وجلب مواقيت الصيام
+  const fetchFastingTimes = useCallback(async (lat, lng) => {
+    console.log("📍 جلب مواقيت الصيام للموقع:", lat, lng);
     setLoading(true);
+    setError(null);
+
+    const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=2`;
+
     try {
-      const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=2`;
       const response = await fetch(url);
       const data = await response.json();
 
       if (!data || !data.data || !data.data.timings) {
-        setError("❌ لم يتم العثور على بيانات المواقيت.");
-        setLoading(false);
-        return;
+        throw new Error("❌ لم يتم العثور على بيانات المواقيت.");
       }
 
       setFastingTimes(data.data.timings);
-      setError(null); // إزالة أي أخطاء سابقة
+      setError(null);
+      startCountdown(data.data.timings.Maghrib);
     } catch (error) {
-      setError("❌ حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.");
+      console.error("❌ خطأ أثناء جلب البيانات:", error);
+      setError(`❌ حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.`);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const fetchLocation = () => {
+  const fetchLocation = useCallback(() => {
     setLoading(true);
-    setError(null); // مسح أي خطأ سابق
+    setError(null);
 
     if (!navigator.geolocation) {
       setError("❌ متصفحك لا يدعم تحديد الموقع.");
@@ -403,45 +406,78 @@ const FastingStatus = () => {
         fetchFastingTimes(latitude, longitude);
       },
       (err) => {
-        if (err.code === 1) {
-          setError("❌ تم رفض إذن الموقع. قم بالسماح به من إعدادات المتصفح.");
-        } else if (err.code === 2) {
-          setError("❌ تعذر تحديد الموقع. حاول تمكين GPS.");
-        } else if (err.code === 3) {
-          setError("❌ استغرقت عملية تحديد الموقع وقتًا طويلاً. حاول مرة أخرى.");
-        } else {
-          setError("❌ حدث خطأ غير معروف. حاول مرة أخرى.");
-        }
+        console.error("❌ تعذر تحديد الموقع:", err);
+        setError("❌ تعذر تحديد الموقع، الرجاء تمكين GPS.");
         setLoading(false);
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      { enableHighAccuracy: true }
     );
-  };
+  }, [fetchFastingTimes]);
 
   useEffect(() => {
     fetchLocation();
-  }, []);
+  }, [retry]); // عند تغيير `retry` يتم تنفيذ إعادة المحاولة
+
+  // دالة حساب العد التنازلي
+  const startCountdown = (maghribTime) => {
+    const now = new Date();
+    const [hours, minutes] = maghribTime.split(":").map(Number);
+    const maghrib = new Date();
+    maghrib.setHours(hours, minutes, 0, 0);
+
+    const updateCountdown = () => {
+      const diff = maghrib - new Date();
+      if (diff <= 0) {
+        clearInterval(countdownInterval);
+        setCountdown("🍽️ حان وقت الإفطار!");
+      } else {
+        setCountdown(formatTime(diff));
+      }
+    };
+
+    updateCountdown();
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(countdownInterval);
+  };
+
+  // تحويل الوقت من ميلي ثانية إلى ساعات ودقائق وثوانٍ
+  const formatTime = (ms) => {
+    const totalSeconds = Math.floor(ms / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return `${hours}h ${minutes}m ${seconds}s`;
+  };
 
   return (
     <div className="fasting-container">
       <h2 className="fasting-title">🌙 حالة الصيام اليوم</h2>
-      {error ? (
-        <>
+
+      {error && (
+        <div>
           <p className="error-message">{error}</p>
-          <button onClick={fetchLocation} className="retry-button" disabled={loading}>
-            🔄 {loading ? "جارٍ إعادة المحاولة..." : "إعادة المحاولة"}
+          <button className="retry-button" onClick={() => setRetry(retry + 1)}>
+            🔄 إعادة المحاولة
           </button>
-        </>
-      ) : location && fastingTimes ? (
+        </div>
+      )}
+
+      {loading && <p className="loading-message">📍 جاري تحديد موقعك...</p>}
+
+      {location && fastingTimes && !error && (
         <div>
           <p className="fasting-info">🕰️ الإمساك: {fastingTimes.Imsak}</p>
-          <p className="fasting-info">🌇 الإفطار: {fastingTimes.Maghrib}</p>
+          <p className="fasting-info">🌄 أذان الفجر: {fastingTimes.Fajr}</p>
+          <p className="fasting-info">🌇 أذان المغرب: {fastingTimes.Maghrib}</p>
+          <p className="fasting-info countdown-label">⏳ باقي على أذان المغرب:</p>
+          <p className={`timer ${countdown > 0 ? "countdown-active" : "countdown-end"}`}>
+            {countdown ? countdown : "🍽️ حان وقت الإفطار!"}
+          </p>
         </div>
-      ) : (
-        <p className="fasting-info">📍 {loading ? "جارٍ تحديد موقعك..." : "لم يتم تحديد الموقع بعد."}</p>
       )}
     </div>
   );
 };
 
 export default FastingStatus;
+
