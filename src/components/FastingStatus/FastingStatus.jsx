@@ -351,6 +351,8 @@
 
 
 
+
+
 import { useState, useEffect, useCallback } from "react";
 import "./FastingStatus.css";
 
@@ -360,18 +362,36 @@ const FastingStatus = () => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [countdown, setCountdown] = useState(null);
-  const [retry, setRetry] = useState(0); // متغير لإعادة المحاولة
+  const [retry, setRetry] = useState(0); // إعادة المحاولة
 
-  // دالة تحديد الموقع وجلب مواقيت الصيام
+  // 🟢 دالة حساب العد التنازلي
+  const startCountdown = useCallback((maghribTime) => {
+    const [hours, minutes] = maghribTime.split(":").map(Number);
+    const maghrib = new Date();
+    maghrib.setHours(hours, minutes, 0, 0);
+
+    const updateCountdown = () => {
+      const diff = maghrib - new Date();
+      if (diff <= 0) {
+        clearInterval(countdownInterval);
+        setCountdown("🍽️ حان وقت الإفطار!");
+      } else {
+        setCountdown(formatTime(diff));
+      }
+    };
+
+    updateCountdown();
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(countdownInterval);
+  }, []);
+
+  // 🟢 دالة جلب مواقيت الصلاة
   const fetchFastingTimes = useCallback(async (lat, lng) => {
-    console.log("📍 جلب مواقيت الصيام للموقع:", lat, lng);
     setLoading(true);
     setError(null);
 
-    const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=2`;
-
     try {
-      const response = await fetch(url);
+      const response = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=2`);
       const data = await response.json();
 
       if (!data || !data.data || !data.data.timings) {
@@ -383,12 +403,13 @@ const FastingStatus = () => {
       startCountdown(data.data.timings.Maghrib);
     } catch (error) {
       console.error("❌ خطأ أثناء جلب البيانات:", error);
-      setError(`❌ حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.`);
+      setError("❌ حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [startCountdown]); // 🔹 إضافة startCountdown إلى التبعيات
 
+  // 🟢 دالة جلب الموقع
   const fetchLocation = useCallback(() => {
     setLoading(true);
     setError(null);
@@ -412,35 +433,13 @@ const FastingStatus = () => {
       },
       { enableHighAccuracy: true }
     );
-  }, [fetchFastingTimes]);
+  }, [fetchFastingTimes]); // 🔹 إضافة fetchFastingTimes إلى التبعيات
 
   useEffect(() => {
     fetchLocation();
-  }, [retry]); // عند تغيير `retry` يتم تنفيذ إعادة المحاولة
+  }, [fetchLocation, retry]); // ✅ حل مشكلة "missing dependency"
 
-  // دالة حساب العد التنازلي
-  const startCountdown = (maghribTime) => {
-    const now = new Date();
-    const [hours, minutes] = maghribTime.split(":").map(Number);
-    const maghrib = new Date();
-    maghrib.setHours(hours, minutes, 0, 0);
-
-    const updateCountdown = () => {
-      const diff = maghrib - new Date();
-      if (diff <= 0) {
-        clearInterval(countdownInterval);
-        setCountdown("🍽️ حان وقت الإفطار!");
-      } else {
-        setCountdown(formatTime(diff));
-      }
-    };
-
-    updateCountdown();
-    const countdownInterval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(countdownInterval);
-  };
-
-  // تحويل الوقت من ميلي ثانية إلى ساعات ودقائق وثوانٍ
+  // 🟢 تحويل الوقت إلى ساعات ودقائق وثوانٍ
   const formatTime = (ms) => {
     const totalSeconds = Math.floor(ms / 1000);
     const hours = Math.floor(totalSeconds / 3600);
@@ -480,4 +479,3 @@ const FastingStatus = () => {
 };
 
 export default FastingStatus;
-

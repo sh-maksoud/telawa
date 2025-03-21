@@ -84,7 +84,6 @@
   z-index: 1;
 }
 
-/* زر مخصص */
 .btn-custom {
   background-color: #0f2658;
   color: white;
@@ -93,7 +92,7 @@
   text-decoration: none;
   font-size: 1.1rem;
   transition: all 0.3s ease-in-out;
-  cursor: pointer; /* إصلاح مشكلة المؤشر */
+  cursor: pointer; 
 }
 
 .btn-custom:hover {
@@ -108,7 +107,7 @@
   }
 }
 
-/* صندوق الحديث */
+
 .hadith-box {
   background: linear-gradient(135deg, #fdfbfb, #ebedee);
   padding: 20px;

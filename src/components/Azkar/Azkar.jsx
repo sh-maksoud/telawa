@@ -277,7 +277,7 @@ const Azkar = () => {
     Object.fromEntries(azkarData.morning.map((_, i) => [i, 0])) 
   );
    useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 300);
   }, [category]);
   const handleCategoryChange = (newCategory) => {
     setCategory(newCategory);
@@ -291,41 +291,90 @@ const Azkar = () => {
     }));
   };
 
+//   return (
+//     <div className="azkar-container">
+//       <h2 className="azkar-title">الأذكار</h2>
+//       <div className="azkar-tabs">
+//         <button 
+//           onClick={() => handleCategoryChange("morning")}
+//           className={category === "morning" ? "active" : ""}
+//         >
+//           أذكار الصباح
+//         </button>
+//         <button 
+//           onClick={() => handleCategoryChange("evening")}
+//           className={category === "evening" ? "active" : ""}
+//         >
+//           أذكار المساء
+//         </button>
+//         <button 
+//           onClick={() => handleCategoryChange("sleep")}
+//           className={category === "sleep" ? "active" : ""}
+//         >
+//           أذكار النوم
+//         </button>
+//       </div>
+//       <ul>
+//         {azkarData[category].map((zekr, index) => (
+//           <li key={index} className="zekr-item">
+//             <span className="zekr-text">{zekr.text}</span>
+//             <div className="counter-circle">{counters[index]}</div>
+//             <button onClick={() => handleIncrease(index)}>➕</button>
+//           </li>
+//         ))}
+//       </ul>
+//     </div>
+//   );
+  
+// };
+
+// export default Azkar;
+
+
+
+
+
+
+// import { useState } from "react";
+
+// const Azkar = ({ azkarData }) => {
+//   const [category, setCategory] = useState("morning");
+//   const [counters, setCounters] = useState(Array(azkarData[category].length).fill(0));
+
+//   const handleCategoryChange = (newCategory) => {
+//     setCategory(newCategory);
+//     setCounters(Array(azkarData[newCategory].length).fill(0));
+//   };
+
+//   const handleIncrease = (index) => {
+//     setCounters((prev) => prev.map((count, i) => (i === index ? count + 1 : count)));
+//   };
+
   return (
     <div className="azkar-container">
       <h2 className="azkar-title">الأذكار</h2>
-      <div className="buttons">
-        <button 
-          onClick={() => handleCategoryChange("morning")}
-          className={category === "morning" ? "active" : ""}
-        >
-          أذكار الصباح
-        </button>
-        <button 
-          onClick={() => handleCategoryChange("evening")}
-          className={category === "evening" ? "active" : ""}
-        >
-          أذكار المساء
-        </button>
-        <button 
-          onClick={() => handleCategoryChange("sleep")}
-          className={category === "sleep" ? "active" : ""}
-        >
-          أذكار النوم
-        </button>
+      <div className="azkar-tabs">
+        {["morning", "evening", "sleep"].map((type) => (
+          <button
+            key={type}
+            onClick={() => handleCategoryChange(type)}
+            className={category === type ? "active" : ""}
+          >
+            {type === "morning" ? "أذكار الصباح" : type === "evening" ? "أذكار المساء" : "أذكار النوم"}
+          </button>
+        ))}
       </div>
       <ul>
         {azkarData[category].map((zekr, index) => (
           <li key={index} className="zekr-item">
             <span className="zekr-text">{zekr.text}</span>
             <div className="counter-circle">{counters[index]}</div>
-            <button onClick={() => handleIncrease(index)}>➕</button>
+            <button className="increase-button" onClick={() => handleIncrease(index)}>➕</button>
           </li>
         ))}
       </ul>
     </div>
   );
-  
 };
 
 export default Azkar;

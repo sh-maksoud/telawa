@@ -1,246 +1,278 @@
 .azkar-container {
-  font-family: 'Arial', sans-serif;
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 30px;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-  color: #0A214A;
-  text-align: center;
+font-family:'Arial',sans-serif;
+max-width:900px;
+margin:20px auto;
+padding:30px;
+background-color:#fff;
+border-radius:12px;
+box-shadow:0 6px 15px #0000001a;
+color:#0A214A;
+text-align:center
 }
 
 .azkar-title {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #ffcc00;
-  margin-bottom: 30px;
-  letter-spacing: 1px;
+font-size:2.5rem;
+font-weight:700;
+color:#fc0;
+margin-bottom:30px;
+letter-spacing:1px
 }
 
 .azkar-section {
-  margin-bottom: 25px;
+margin-bottom:25px
 }
 
 .azkar-section-title {
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 15px;
-  text-transform: uppercase;
+font-size:1.6rem;
+font-weight:600;
+color:#333;
+margin-bottom:15px;
+text-transform:uppercase
 }
 
 .azkar-text {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin-bottom: 15px;
-  text-align: justify;
+font-size:1.1rem;
+line-height:1.7;
+margin-bottom:15px;
+text-align:justify
 }
-
+.increase-button {
+background-color:#ffcc00;
+color:#fff;
+border:none;
+padding:10px 20px;
+font-size:1.1rem;
+font-weight:600;
+cursor:pointer;
+transition:background-color .3s ease
+}
 .azkar-count {
-  font-size: 1.3rem;
-  color: #FFD700;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 25px;
+font-size:1.3rem;
+color:#FFD700;
+font-weight:700;
+text-align:center;
+margin-bottom:25px
 }
 
-.azkar-button {
-  display: inline-block;
-  padding: 12px 25px;
-  background-color: #4CAF50;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
+
+.azkar-tabs {
+  width: 100%;
+  color: white; 
+  padding: 10px 0;
   text-align: center;
-  margin: 12px 0;
-  font-size: 1.1rem;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
 }
 
-.azkar-button:hover {
-  background-color: #45a049;
+.azkar-tabs button {
+  padding: 12px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #0A214A;
+  background-color: #ffcc00;
+  border: none;
   cursor: pointer;
-  transform: translateY(-2px);
+  transition: background-color 0.3s ease;
+  margin: 0 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);}
+
+.azkar-tabs button.active {
+  background-color: white;
+  color: #e6b800;
+  border: 2px solid #e6b800;
 }
 
-/* .azkar-button:active {
-  background-color: #388E3C;
-  transform: translateY(1px);
-  
+.azkar-tabs button:hover {
+  background-color: #e6b800;
+}
+/* .azkar-button {
+display:inline-block;
+padding:12px 25px;
+background-color:#4CAF50;
+color:#fff;
+text-decoration:none;
+border-radius:6px;
+font-weight:700;
+text-align:center;
+margin:12px 0;
+font-size:1.1rem;
+transition:background-color .3s ease,transform .3s ease
+} */
+
+/* .azkar-button:hover {
+cursor:pointer;
+transform:translateY(-2px)
 } */
 
 .azkar-textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  font-size: 1.1rem;
-  line-height: 1.7;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background-color: #fff;
-  resize: vertical;
-  transition: border 0.3s ease;
+width:100%;
+padding:12px;
+margin:12px 0;
+font-size:1.1rem;
+line-height:1.7;
+border:1px solid #ddd;
+border-radius:6px;
+background-color:#fff;
+resize:vertical;
+transition:border .3s ease
 }
 
 .azkar-textarea:focus {
-  border-color: #4CAF50;
-  outline: none;
+border-color:#4CAF50;
+outline:none
 }
 
-.buttons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 20px;
+.azkar-buttons {
+display:flex;
+justify-content:center;
+gap:15px;
+margin-bottom:20px
 }
 
-.buttons button {
-  padding: 12px 20px;
-  /* color: #0A214A; */
-  font-size: 1.1rem;
-  border-radius: 5px;
-  cursor: pointer;
-  border: 2px solid #ffcc00;
-  font-weight: bold;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+.azkar-buttons button {
+padding:12px 20px;
+font-size:1.1rem;
+border-radius:5px;
+cursor:pointer;
+border:2px solid #fc0;
+font-weight:700;
+transition:background-color .3s ease,transform .3s ease
 }
 
-
-.buttons button:hover {
-  background-color: white; 
-  color: #0A214A;
-  transform: translateY(-2px);
+.azkar-buttons button:hover {
+transform:translateY(-2px)
 }
 
-.buttons button.active {
-  background-color: #07bc0c;
-  color: white;
-  transform: translateY(1px);
+.azkar-buttons button.active {
+background-color:#07bc0c;
+color:#fff;
+transform:translateY(1px)
 }
 
 .zekr-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin: 12px 0;
-  font-size: 1.1rem;
-  padding: 10px;
-  border-radius: 6px;
-  background-color: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  min-height: 60px; 
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+margin:12px 0;
+font-size:1.1rem;
+padding:10px;
+border-radius:6px;
+background-color:#fff;
+box-shadow:0 1px 4px #0000001a;
+transition:all .3s ease;
+min-height:60px
 }
-
-
-/* .zekr-item.active {
-  background-color: #e3f2fd;
-  border-right: 5px solid #007BFF;
-  transform: scale(1.02);
-} */
 
 .counter-circle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #4CAF50;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 14px;
-  text-align: center;
-  min-width: 40px;
-  min-height: 40px;
-  flex-shrink: 0; 
+width:40px;
+height:40px;
+border-radius:50%;
+background:#4CAF50;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+font-size:14px;
+text-align:center;
+min-width:40px;
+min-height:40px;
+flex-shrink:0
 }
-
-/* .zekr-item button {
-  font-size: 1.2rem;
-  padding: 6px 12px;
-  background-color: #FF5722;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-} */
 
 .zekr-item button:hover {
-  background-color: #E64A19;
-  transform: translateY(-2px);
+cursor:pointer;
+transform:translateY(-2px)
 }
 
-/* .zekr-item button:active {
-  background-color: #D32F2F;
-  transform: translateY(1px);
-} */
-
 .zekr-text {
-  flex: 1; 
-  text-align: right; 
+flex:1;
+text-align:right
 }
 
 @media (max-width: 768px) {
-  .buttons {
-    flex-direction: column; 
+  .azkar-tabs {
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
     gap: 10px;
   }
-
-  .azkar-container {
-    padding: 15px;
-    max-width: 90%;
+  .azkar-tabs button {
+    font-size: 1rem;
+    padding: 10px 15px;
+    margin-right: 10px;
   }
+.buttons {
+gap:10px
+}
 
-  .counter-circle {
-    width: 35px;
-    height: 35px;
-    font-size: 12px; 
-  }
+.azkar-container {
+padding:15px;
+max-width:90%
+}
 
-  .zekr-item {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+.counter-circle {
+width:35px;
+height:35px;
+font-size:12px
+}
 
-  .zekr-item.active {
-    border-left: none;
-    border-top: 5px solid #007BFF;
-    border-right: none;
-    color: #007BFF;
-  }
+.zekr-item {
+flex-direction:column;
+align-items:center;
+text-align:center
+}
+
+.zekr-item.active {
+border-left:none;
+border-top:5px solid #007BFF;
+border-right:none
+}
 }
 
 @media (max-width: 480px) {
-  .azkar-title {
-    font-size: 2rem;
+  .azkar-tabs {
+    display: flex;
+    /* flex-direction: column; */
+    align-items: center;
+    gap: 10px;
   }
-
-  .azkar-section-title {
-    font-size: 1.4rem;
-  }
-
-  .azkar-text {
-    font-size: 1rem;
-  }
-
-  .buttons button {
-    font-size: 1rem;
+  .azkar-tabs button {
+    font-size: .8rem;
     padding: 10px 15px;
+    margin-right: 10px;
   }
-
-  .zekr-item {
-    padding: 8px;
-  }
-
-  .counter-circle {
-    width: 30px;
-    height: 30px;
-    font-size: 10px;
-  }
+.azkar-title {
+font-size:2rem
 }
+
+.azkar-section-title {
+font-size:1.4rem
+}
+
+.azkar-text {
+font-size:1rem
+}
+
+.buttons button {
+font-size:1rem;
+padding:10px 15px
+}
+
+.zekr-item {
+padding:8px
+}
+
+.counter-circle {
+width:30px;
+height:30px;
+font-size:10px
+}
+}
+
+
+
+
+
