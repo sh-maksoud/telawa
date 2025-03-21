@@ -355,15 +355,17 @@
 
 
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import "./FastingStatus.css";
 
 const FastingStatus = () => {
   const [location, setLocation] = useState(null);
   const [fastingTimes, setFastingTimes] = useState(null);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const fetchFastingTimes = useCallback(async (lat, lng) => {
+  const fetchFastingTimes = async (lat, lng) => {
+    setLoading(true);
     try {
       const url = `https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=2`;
       const response = await fetch(url);
@@ -371,18 +373,26 @@ const FastingStatus = () => {
 
       if (!data || !data.data || !data.data.timings) {
         setError("❌ لم يتم العثور على بيانات المواقيت.");
+        setLoading(false);
         return;
       }
 
       setFastingTimes(data.data.timings);
+      setError(null); // إزالة أي أخطاء سابقة
     } catch (error) {
       setError("❌ حدث خطأ أثناء جلب البيانات. حاول مرة أخرى.");
+    } finally {
+      setLoading(false);
     }
-  }, []);
+  };
 
-  const fetchLocation = useCallback(() => {
+  const fetchLocation = () => {
+    setLoading(true);
+    setError(null); // مسح أي خطأ سابق
+
     if (!navigator.geolocation) {
       setError("❌ متصفحك لا يدعم تحديد الموقع.");
+      setLoading(false);
       return;
     }
 
@@ -402,14 +412,15 @@ const FastingStatus = () => {
         } else {
           setError("❌ حدث خطأ غير معروف. حاول مرة أخرى.");
         }
+        setLoading(false);
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
-  }, [fetchFastingTimes]);
+  };
 
   useEffect(() => {
     fetchLocation();
-  }, [fetchLocation]);
+  }, []);
 
   return (
     <div className="fasting-container">
@@ -417,7 +428,9 @@ const FastingStatus = () => {
       {error ? (
         <>
           <p className="error-message">{error}</p>
-          <button onClick={fetchLocation} className="retry-button">🔄 إعادة المحاولة</button>
+          <button onClick={fetchLocation} className="retry-button" disabled={loading}>
+            🔄 {loading ? "جارٍ إعادة المحاولة..." : "إعادة المحاولة"}
+          </button>
         </>
       ) : location && fastingTimes ? (
         <div>
@@ -425,7 +438,7 @@ const FastingStatus = () => {
           <p className="fasting-info">🌇 الإفطار: {fastingTimes.Maghrib}</p>
         </div>
       ) : (
-        <p className="fasting-info">📍 جاري تحديد موقعك...</p>
+        <p className="fasting-info">📍 {loading ? "جارٍ تحديد موقعك..." : "لم يتم تحديد الموقع بعد."}</p>
       )}
     </div>
   );
