@@ -1,5 +1,3 @@
-
-
 body {
   font-family: Arial, sans-serif;
   background: radial-gradient(circle at center, #0A214A 10%, #0E2A5A 60%, #081A38 100%);
@@ -35,7 +33,6 @@ body::before {
   min-height: 100vh;
 }
 
-
 ul {
   list-style: none;
   padding: 0;
@@ -51,6 +48,7 @@ li {
   align-items: center;
 }
 
+/* تحسين حاوية الأزرار */
 .buttons-container {
   display: flex;
   justify-content: center;
@@ -59,20 +57,7 @@ li {
   margin-top: 20px;
 }
 
-/* Media Queries */
-@media (max-width: 768px) {
-  .azkar-container {
-    padding: 15px;
-    max-width: 90%;
-  }
-
-  .buttons-container {
-    flex-direction: column;
-    gap: 15px;
-  }
-}
-
-/* Date-time container styles */
+/* صناديق التاريخ والوقت */
 .date-time-container {
   background: linear-gradient(135deg, #1E3D79, #4A90E2);
   padding: 15px 30px;
@@ -101,23 +86,6 @@ li {
   transform: translateY(-4px);
 }
 
-.date-time-container:active {
-  transform: translateY(2px);
-}
-
-.date-time-container svg {
-  transition: transform 0.3s ease;
-}
-
-.date-time-container:hover svg {
-  transform: scale(1.1);
-}
-
-.date-time-container:active svg {
-  transform: scale(0.9);
-}
-
-/* Date and time box styles */
 .date-box, .time-box {
   display: flex;
   align-items: center;
@@ -141,42 +109,7 @@ li {
   border-left: 5px solid #ff9800;
 }
 
-.date-box svg, .time-box svg {
-  color: #2196f3;
-  font-size: 1.5rem;
-  margin-right: 10px;
-  animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-  from {
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-  }
-  to {
-    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.9));
-  }
-}
-
-/* Hover effects for date and time boxes */
-.date-box:hover, .time-box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-/* Responsive Design: Adjustments for small screens */
-@media (max-width: 768px) {
-  .date-box, .time-box {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .date-box svg, .time-box svg {
-    margin-bottom: 8px;
-  }
-}
-
-
-
+/* زر مخصص */
 .btn-custom {   
   background: linear-gradient(135deg, #0f2658, #0b3b75);   
   color: white;   
@@ -189,10 +122,58 @@ li {
   gap: 10px;   
   transition: all 0.3s ease-in-out;   
   box-shadow: 0px 4px 10px rgba(0, 255, 255, 0.3); 
-}  
+}   
 
 .btn-custom:hover {   
   background: linear-gradient(135deg, #00AA00, #008800);   
   transform: scale(1.1);   
   box-shadow: 0px 6px 14px rgba(0, 255, 255, 0.5); 
-}  
+}   
+
+/* 📌 تحسين التوافق مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .buttons-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .date-time-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 20px;
+  }
+
+  .date-box, .time-box {
+    flex-direction: column;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .date-box svg, .time-box svg {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+  }
+
+  .btn-custom {
+    font-size: 1rem;
+    padding: 12px 18px;
+  }
+}
+
+/* 📌 تحسين للهواتف الصغيرة جداً */
+@media (max-width: 480px) {
+  .date-time-container {
+    font-size: 1.1rem;
+    padding: 8px 16px;
+  }
+
+  .date-box, .time-box {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .btn-custom {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+}
